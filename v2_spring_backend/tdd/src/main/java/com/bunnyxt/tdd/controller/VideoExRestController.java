@@ -42,6 +42,7 @@ public class VideoExRestController {
             @RequestParam(defaultValue = "0") Long end_ts,
             @RequestParam(defaultValue = "-1") Integer activity,
             @RequestParam(defaultValue = "-1") Integer recent,
+            @RequestParam(defaultValue = "1") Integer tracked,
             @RequestParam(defaultValue = "") String title,
             @RequestParam(defaultValue = "") String up,
             @RequestParam(defaultValue = "pubdate") String order_by,
@@ -58,6 +59,10 @@ public class VideoExRestController {
         }
         if (recent < -1 || recent > 2) {
             throw new InvalidRequestParameterException("recent", recent, "recent should be 0 or 1 or 2");
+        }
+        if (tracked < -1 || tracked > 1) {
+            throw new InvalidRequestParameterException("tracked", tracked,
+                    "tracked should be 1 (tracked only), 0 (untracked only) or -1 (all)");
         }
         TddParamCheckUtil.desc(desc);
         List<String> allowedOrderBy = new ArrayList<String>(){{
@@ -79,8 +84,8 @@ public class VideoExRestController {
         TddParamCheckUtil.offset(pn, ps, 10000);
 
         return TddResponseUtil.AssembleList(
-                videoExService.queryVideos(vc, start_ts, end_ts, activity, recent, title, up, order_by, desc, pn, ps),
-                videoExService.queryVideosCount(vc, start_ts, end_ts, activity, recent, title, up)
+                videoExService.queryVideos(vc, start_ts, end_ts, activity, recent, tracked, title, up, order_by, desc, pn, ps),
+                videoExService.queryVideosCount(vc, start_ts, end_ts, activity, recent, tracked, title, up)
         );
     }
 

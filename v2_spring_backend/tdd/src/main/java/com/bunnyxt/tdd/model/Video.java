@@ -29,6 +29,7 @@ public class Video {
     private Byte freq;
     private Byte activity;
     private Byte recent;
+    private Boolean tracked;
 
     public Video() {
 
@@ -248,5 +249,13 @@ public class Video {
 
     public void setForward(Long forward) {
         this.forward = forward;
+    }
+
+    public Boolean getTracked() {
+        return tracked;
+    }
+
+    public void setTracked(Boolean tracked) {
+        this.tracked = tracked;
     }
 }
