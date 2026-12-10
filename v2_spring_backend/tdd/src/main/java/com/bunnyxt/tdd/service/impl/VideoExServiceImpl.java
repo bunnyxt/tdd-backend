@@ -23,19 +23,19 @@ public class VideoExServiceImpl implements VideoExService {
     }
 
     @Override
-    public List<VideoEx> queryVideos(Integer vc, Long start_ts, Long end_ts, Integer activity, Integer recent,
+    public List<VideoEx> queryVideos(Integer vc, Long start_ts, Long end_ts, Integer activity, Integer recent, Integer tracked,
                                      String title, String up, String order_by, Integer desc, Integer pn, Integer ps) {
         // pn, ps -> offset, ps
         ps = PageNumModfier.modifyPs(ps, 20);
         pn = PageNumModfier.modifyPn(pn);
         Long offset = PageNumModfier.calcOffset(ps, pn);
 
-        return videoExDao.queryVideos(vc, start_ts, end_ts, activity, recent, title, up, order_by, desc, offset, ps);
+        return videoExDao.queryVideos(vc, start_ts, end_ts, activity, recent, tracked, title, up, order_by, desc, offset, ps);
     }
 
     @Override
-    public Long queryVideosCount(Integer vc, Long start_ts, Long end_ts, Integer activity, Integer recent, String title, String up) {
-        return videoExDao.queryVideosCount(vc, start_ts, end_ts, activity, recent, title, up);
+    public Long queryVideosCount(Integer vc, Long start_ts, Long end_ts, Integer activity, Integer recent, Integer tracked, String title, String up) {
+        return videoExDao.queryVideosCount(vc, start_ts, end_ts, activity, recent, tracked, title, up);
     }
 
     @Override
