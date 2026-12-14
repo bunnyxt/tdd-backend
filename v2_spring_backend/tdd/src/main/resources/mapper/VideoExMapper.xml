@@ -29,6 +29,7 @@
         <result column="freq" property="freq" />
         <result column="activity" property="activity" />
         <result column="recent" property="recent" />
+        <result column="tracked" property="tracked" />
         <association property="member" javaType="com.bunnyxt.tdd.model.fragment.MemberFragment">
             <result column="sex" property="sex" />
             <result column="name" property="name" />
@@ -50,7 +51,7 @@
 
     <sql id="BaseColumnList">
         v.id, extract(epoch from v.added)::bigint as added, v.bvid, v.aid, v.videos, v.tid, v.tname, v.copyright, v.pic, v.title, v.pubdate, v."desc" description, v.tags, v.mid,
-        v.code,v."attribute" v_attribute, v.state, v.forward, v.hasstaff, v.solo, v.original, v.employed, v.isvc, v.engine, v.freq, v.activity, v.recent,
+        v.code,v."attribute" v_attribute, v.state, v.forward, v.hasstaff, v.solo, v.original, v.employed, v.isvc, v.engine, v.freq, v.activity, v.recent, v.tracked,
         m.sex, m.name, m.face, m.sign,
         extract(epoch from r.added)::bigint r_added, r."view", r.danmaku, r.reply, r.favorite, r.coin, r.share, r."like"
     </sql>
@@ -107,6 +108,12 @@
         </if>
         <if test="recent >= 0 and recent &lt;= 2">
             and v.recent = #{recent}
+        </if>
+        <if test="tracked == 1">
+            and v.tracked
+        </if>
+        <if test="tracked == 0">
+            and not v.tracked
         </if>
         <if test="title != null and title.length() > 0">
             and position(lower(#{title}) in lower(v.title)) > 0
@@ -272,6 +279,12 @@
             </if>
             <if test="recent >= 0 and recent &lt;= 2">
                 and v.recent = #{recent}
+            </if>
+            <if test="tracked == 1">
+                and v.tracked
+            </if>
+            <if test="tracked == 0">
+                and not v.tracked
             </if>
             <if test="title != null and title.length() > 0">
                 and position(lower(#{title}) in lower(v.title)) > 0
