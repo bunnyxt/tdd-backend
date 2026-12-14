@@ -42,7 +42,7 @@ public class VideoExRestController {
             @RequestParam(defaultValue = "0") Long end_ts,
             @RequestParam(defaultValue = "-1") Integer activity,
             @RequestParam(defaultValue = "-1") Integer recent,
-            @RequestParam(defaultValue = "1") Integer tracked,
+            @RequestParam(defaultValue = "-1") Integer tracked,
             @RequestParam(defaultValue = "") String title,
             @RequestParam(defaultValue = "") String up,
             @RequestParam(defaultValue = "pubdate") String order_by,
